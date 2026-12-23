@@ -251,3 +251,8 @@ a.btn:hover .i{transform:translate(2px,-2px)} .top a.btn:hover .i{transform:tran
 @media(min-width:861px){.step.hero,.step.hero.on{margin-top:-24px}.step.hero .open{margin-bottom:.45rem}}
 @media(max-width:860px){.xl{display:none}.step.hero .wins a{padding-top:.45rem;padding-bottom:.45rem}.step.hero .wins{margin-top:.6rem}}
 .dark .btn.solid{background:var(--text);color:#0b0f10} .dark .btn.solid:hover{background:var(--accent);color:#0b0f10}
+
+/* phones: text sits lower, and short screens get tighter cards so the machine keeps its space */
+@media(max-width:860px){.step:not(.hero),.step.on:not(.hero){bottom:74px}.stage:not(.home) .rail{bottom:18px}}
+@media(max-width:860px) and (max-height:700px){.step:not(.hero) .lc small{display:none}.step:not(.hero) h3{font-size:1.6rem}.step:not(.hero) .lcs{margin-top:.7rem}}
+@media(max-width:860px) and (max-height:620px){.step:not(.hero) p{font-size:.88rem;line-height:1.4}.step:not(.hero) p+p{margin-top:.45rem}.step:not(.hero) h3{font-size:1.45rem}.step .lcs .lc .th{width:46px}}

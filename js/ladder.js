@@ -176,7 +176,11 @@ async function start() {
     const tan = Math.tan(THREE.MathUtils.degToRad(15));
 if (current === 0) { const d = line.w / (2 * tan * cam.aspect), H = line.w / cam.aspect; wantL.set(0, H * (small.matches ? 0.37 : 0.343), 0); wantP.set(0, wantL.y + 1.6, d); spread = line.w / 2 + 2; return; }
     const m = machines[current - 1], d = small.matches ? Math.max(9, 5.2 / (2 * tan * cam.aspect)) : Math.max(8.1, 7.8 / (2 * tan * cam.aspect)), h = 2 * tan * d, off = small.matches ? 0 : h * cam.aspect * 0.2;
-    wantL.set(m.x - off, small.matches ? 1.3 - h * 0.235 : 1.3, 0); wantP.set(m.x - off, wantL.y + 1.5, d); spread = 4;
+    if (small.matches) { // phones: fit the machine between the header and the top of its text
+      const H = canvas.clientHeight, a = 74, b = Math.max(a + 60, steps[current].offsetTop - 8), v = Math.max(h, m.h * 1.2 * H / (b - a));
+      wantL.set(m.x, m.h / 2 - (H - a - b) / 2 * v / H, 0); wantP.set(m.x, wantL.y + 1.5, v / (2 * tan)); spread = 4; return;
+    }
+    wantL.set(m.x - off, 1.3, 0); wantP.set(m.x - off, wantL.y + 1.5, d); spread = 4;
   }
   function draw(dt) {
     const t = performance.now() / 1000, k = first || reduced ? 1 : 1 - Math.exp(-dt * 4.2); aim();
