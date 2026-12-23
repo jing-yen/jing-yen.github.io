@@ -115,8 +115,8 @@ async function start() {
   const SIZE = [0.31, 0.36, 0.47, 0.74, 0.67, 2.05], line = { w: 20, s: 1, at: [] };
   function arrange() {
     const w = canvas.clientWidth, h = canvas.clientHeight, H = Math.max(1.02 * h, 0.51 * w), right = Math.min(-10, 0.28 * w - 0.397 * H), me = 1 - (right + 0.397 * H) / w;
-    line.w = small.matches ? 10.5 : 20; line.s = small.matches ? 0.62 : Math.min(1, 1.55 * h / w + 0.03); line.me = me;
-    line.at = small.matches ? [0.08, 0.21, 0.37, 0.58, 0.8, 0.95] : [0.075, 0.195, 0.325, 0.49, 0.72].map((f) => f * me).concat((1 + me) / 2 + 0.018);
+    line.w = small.matches ? 10.5 : 20; line.s = small.matches ? 0.82 : Math.min(1, 1.55 * h / w + 0.03); line.me = me;
+    line.at = small.matches ? [0.07, 0.194, 0.34, 0.545, 0.754, 0.913] : [0.075, 0.195, 0.325, 0.49, 0.72].map((f) => f * me).concat((1 + me) / 2 + 0.018);
     rail.forEach((b, i) => b.style.setProperty("--fx", line.at[i] ?? 0.5));
     const cta = stage.querySelector(".cta"); stage.style.setProperty("--me", me.toFixed(4)); stage.style.setProperty("--ct", cta.offsetTop + cta.offsetParent.offsetTop + "px"); placeFun();
   }
